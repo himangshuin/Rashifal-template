@@ -25,3 +25,30 @@ Older documentation follows.
 ---
 ## Backup / import fix
 Project ▸ Export now stores which set the project belongs to (weekly, monthly, transit, nakshatra, carousel) and the slide labels. Project ▸ Import accepts any number of slides (older exports are recognised automatically), switches to the right set, and shows a clear message if a file can't be read. Note: a browser only keeps its own work — to see a design in another browser, export in the first and import in the second.
+
+---
+
+## v2 — Cover Studio, Noto Serif Bengali, UI polish
+
+**Cover Studio** (header button `✦ Cover`, or the *Cover* tool in the left rail)
+- One dialog for the **front page** of both **সাপ্তাহিক (weekly)** and **মাহেকীয়া (monthly)** rashifal. The type switch changes the wording, the date label (`২ নৱেম্বৰৰ পৰা ৮ নৱেম্বৰলৈ` / `ডিচেম্বৰ ২০২৬`) and the headline automatically.
+- 6 designs × 5 colour palettes, live preview: Cosmic Gold, Parchment Cosmos, Parchment Light, Royal Mandala, Sunrise, Minimal Editorial.
+- Upload your photo: a transparent PNG becomes a cut-out; a normal photo gets a gold arch frame.
+- **Insert as front page**, **Replace this slide**, or **⬇ PNG** (1080×1350). Everything stays editable in the normal editor, and re-opening Cover Studio on a cover slide edits it again.
+- `cover-samples/` contains ready-made weekly and monthly covers for every design.
+
+**Font**: Noto Serif Bengali is the default Assamese font everywhere. It is bundled in `fonts/` (weights 400–900), so it works offline and exports identically.
+
+**UI polish**: indigo + gold header, visible keyboard focus, 44px touch targets on touch screens, aria labels on icon-only buttons, live status regions, skip link, reduced-motion support, and no horizontal scroll on phones.
+
+Files added: `cover-addon.js`, `polish-addon.js`, `fonts.css`, `fonts/`, `cover-samples/`.
+
+### v2.1 — Uniform text size (bulk paste fix)
+Section text (প্ৰেম / কৰ্মজীৱন / শিক্ষা …) shrinks to fit its box, so after a bulk paste every rashi ended up with a different size.
+`uniform-addon.js` now gives the same section the **same size on every page** — the largest size at which the longest text still fits.
+After a bulk paste a message names the rashi with the longest text, so you can shorten it to make everything bigger.
+Header button **Aa Uniform** turns this on/off.
+
+### v2.2 — More graphics
+New vector graphics in every cover design: temple silhouettes, lotus, ornate gold corners, Assamese gamosa border bands, bokeh glitter, constellations, shooting stars, orbit rings, soft clouds and hills.
+Cover Studio → **Graphics: Rich / Clean** switches them on or off.

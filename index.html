@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rashifal Studio</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;800&family=Hind+Siliguri:wght@400;700&family=Baloo+Da+2:wght@400;800&family=Noto+Serif+Bengali:wght@400;800&family=Anek+Bangla:wght@400;800&family=Poppins:wght@400;800&family=Montserrat:wght@400;800&family=Playfair+Display:wght@400;800&family=Cinzel:wght@400;800&family=Bebas+Neue&family=Pacifico&family=Dancing+Script:wght@400;700&family=Lobster&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#1b0f4d">
+<link rel="preload" href="fonts/noto-serif-bengali-bengali-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;800&family=Hind+Siliguri:wght@400;700&family=Baloo+Da+2:wght@400;800&family=Anek+Bangla:wght@400;800&family=Poppins:wght@400;800&family=Montserrat:wght@400;800&family=Playfair+Display:wght@400;800&family=Cinzel:wght@400;800&family=Bebas+Neue&family=Pacifico&family=Dancing+Script:wght@400;700&family=Lobster&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eeebf5;--sf:#fff;--tx:#1f1a29;--mu:#7d7688;--bd:#e4dfec;--ac:#7c3aed;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15131a;--sf:#221f2a;--tx:#f0ecf6;--mu:#9d95a8;--bd:#383242}}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--tx);font:14px 'Noto Sans Bengali',system-ui,sans-serif}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--tx);font:14px system-ui,-apple-system,'Segoe UI',Roboto,'Noto Serif Bengali',sans-serif}
 header{position:relative;z-index:3;display:flex;align-items:center;gap:8px;padding:10px 16px;background:linear-gradient(100deg,#6d28d9,#4338ca 60%,#2563eb);color:#fff;flex-wrap:wrap;box-shadow:0 2px 14px rgba(67,56,202,.35)}
 .logo{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:20px;margin-right:8px}
 header b{font-size:16px;display:flex;align-items:center}
@@ -306,5 +309,8 @@ render();fitV();commit();document.fonts.ready.then(()=>render());
 <script src="tpl-pack2.js"></script>
 <script src="tpl-pack3.js"></script>
 <script src="editor-addon.js"></script>
+<script src="cover-addon.js"></script>
+<script src="polish-addon.js"></script>
+<script src="uniform-addon.js"></script>
 </body>
 </html>
