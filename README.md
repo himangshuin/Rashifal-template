@@ -52,3 +52,6 @@ Header button **Aa Uniform** turns this on/off.
 ### v2.2 — More graphics
 New vector graphics in every cover design: temple silhouettes, lotus, ornate gold corners, Assamese gamosa border bands, bokeh glitter, constellations, shooting stars, orbit rings, soft clouds and hills.
 Cover Studio → **Graphics: Rich / Clean** switches them on or off.
+
+### v2.3 — Uniform size fix
+One rashi with a very long text used to shrink the same section on **every** page to the minimum size. Now pages whose text is much longer than the rest keep their own smaller size, and all other pages share one normal size. A message names the long pages after a bulk paste. A box whose size you set by hand keeps it.

@@ -13,20 +13,23 @@ const grp=e=>e.t==='text'&&e.fit&&e.u&&e.key;
 function size(e){const k=sig(e);let v=cache.get(k);if(v)return v;
  const n=document.createElement('div');n.className='el';host.appendChild(n);base(n,e);v=parseFloat(n.firstChild.style.fontSize)||e.fs;host.removeChild(n);
  if(cache.size>4000)cache.clear();cache.set(k,v);return v}
-/* smallest fitted size for this section across all pages (+ which page is the limiter) */
-function target(e){let m=Infinity,who=-1;P.forEach((pg,i)=>pg.els.forEach(q=>{if(grp(q)&&q.key===e.key&&q.fs===e.fs){const s=size(q);if(s<m){m=s;who=i}}}));return{m,who}}
+/* Target size for a section = the smallest fitted size among "normal" pages. Pages whose text is much longer
+   (fitted size < 85% of the median) are outliers: they keep their own smaller size so they cannot drag every other page down. */
+function target(e){const L=[];P.forEach((pg,i)=>pg.els.forEach(q=>{if(grp(q)&&q.key===e.key&&q.fs===e.fs)L.push([size(q),i])}));
+ if(!L.length)return{m:Infinity,out:[]};const v=L.map(x=>x[0]).sort((a,b)=>a-b),med=v[Math.floor(v.length/2)],ok=v.filter(x=>x>=med*.85),m=v.length<3?v[0]:ok[0];
+ return{m,out:L.filter(x=>x[0]<m).map(x=>x[1])}}
 paintEl=function(n,el){base(n,el);if(!ON||!grp(el))return;const i=n.firstChild;if(!i||i.className!=='in')return;
- const t=target(el);if(isFinite(t.m)&&t.m>0)i.style.fontSize=t.m+'px'};
+ const own=parseFloat(i.style.fontSize)||el.fs,t=target(el);if(isFinite(t.m)&&t.m>0)i.style.fontSize=Math.min(own,t.m)+'px'};
 
 /* header toggle */
 const b=document.createElement('button');b.id='bUni';b.type='button';
-const sync=()=>{b.textContent='Aa Uniform: '+(ON?'on':'off');b.setAttribute('aria-pressed',ON);b.title='Same text size on every rashi (longest text decides). Click to turn '+(ON?'off':'on')};
+const sync=()=>{b.textContent='Aa Uniform: '+(ON?'on':'off');b.setAttribute('aria-pressed',ON);b.title='Same text size on every rashi (a single very long text no longer shrinks the others). Click to turn '+(ON?'off':'on')};
 b.onclick=()=>{ON=!ON;try{localStorage.setItem('rashi_uni',ON?'1':'0')}catch(e){}sync();render();toast(ON?'Uniform text size ON — all rashis use the same size':'Uniform text size OFF — each box shrinks on its own')};
 sync();const anchor=document.getElementById('bCover')||document.getElementById('bBulk');anchor.before(b);
 
-/* after a bulk paste: tell the user which rashi is limiting the size */
+/* after a bulk paste: name the rashis whose text is much longer than the rest */
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#bGo'))return;
- setTimeout(()=>{if(!ON)return;const seen={};let worst=null;
-  P.forEach((pg,i)=>pg.els.forEach(q=>{if(grp(q)&&!seen[q.key]){const t=target(q);seen[q.key]=1;const own=size(q);if(isFinite(t.m)&&(worst===null||t.m<worst.m))worst={m:t.m,who:t.who,key:q.key,nat:q.fs}}}));
-  if(worst&&worst.m<worst.nat*.8){const nm=(R[worst.who]&&R[worst.who][0])||('Page '+(worst.who+1));toast(`Text set to ${Math.round(worst.m)}px on all pages — “${nm}” has the longest text. Shorten it to make everything larger.`)}},500)},true);
+ setTimeout(()=>{if(!ON)return;const bad=new Set();let seen={};
+  P.forEach(pg=>pg.els.forEach(q=>{if(grp(q)&&!seen[q.key+q.fs]){seen[q.key+q.fs]=1;target(q).out.forEach(i=>bad.add(i))}}));
+  if(bad.size){const nm=[...bad].map(i=>(R[i]&&R[i][0])||('Page '+(i+1))).join(', ');toast(`Very long text on: ${nm}. Those pages use smaller text; shorten them to match the rest.`)}},500)},true);
 })();
