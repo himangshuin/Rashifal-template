@@ -3,17 +3,17 @@
 (()=>{
 const st=document.createElement('style');st.textContent=`
 /* ---- tokens (semantic layer; components below only use these) ---- */
-:root{--ac:#6d3df2;--ac2:#4f46e5;--gold:#ffd24d;--gold-ink:#3a2300;--ink-h:#1b0f4d;--focus:#ffb703;--tap:44px;--ease:cubic-bezier(.2,.7,.2,1);
+:root{--ac:#b42f1c;--ac2:#8f2314;--gold:#ffd24d;--gold-ink:#3a2300;--ink-h:#211e1b;--focus:#ffb703;--tap:44px;--ease:cubic-bezier(.2,.7,.2,1);
  --font-bn:'Noto Serif Bengali','Noto Sans Bengali',serif}
 :root[data-theme="dark"],:root:not([data-theme="light"]){--focus:#ffd24d}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--focus:#b45309}}
 :root[data-theme="light"]{--focus:#b45309}
 /* ---- header: deep indigo + gold primary action ---- */
-header{background:linear-gradient(100deg,#1b0f4d,#2d1b7a 60%,#3b2a9e)!important;box-shadow:0 2px 16px rgba(20,10,70,.45)!important;padding:8px 14px!important;gap:6px!important}
+header{background:#211e1b!important;box-shadow:none!important;padding:8px 14px!important;gap:6px!important}
 header b{font-family:var(--font-bn);font-size:17px;letter-spacing:.2px}
-.logo{background:linear-gradient(135deg,var(--gold),#f59e0b)!important;color:var(--gold-ink)!important;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.logo{background:var(--ac)!important;color:#fff!important;box-shadow:none}
 header button,header select{min-height:38px}
-header button.pr,.xp>button.pr{background:var(--gold)!important;color:var(--gold-ink)!important;font-weight:800!important}
+header button.pr,.xp>button.pr{background:var(--ac)!important;color:#fff!important;font-weight:600!important}
 header button.pr:hover{background:#ffe27a!important}
 header .cvb{background:rgba(255,210,77,.18)!important;color:var(--gold)!important;border:1px solid rgba(255,210,77,.55)!important}
 header .cvb:hover{background:rgba(255,210,77,.3)!important}

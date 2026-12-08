@@ -53,10 +53,11 @@ function RP(i,ti,v){const r=RZ[i-1],T=TH[ti],p=T.p,d=T.d,K='#0c1033',[X,rect,txt
   txt({key:'tag',u:1,txt:'শনি গ্ৰহৰ গোচৰ',x:310,y:165,w:700,h:56,fs:34,b:1,color:'#ffffff',lh:1.2});
   txt({key:'week',txt:'{{week}}',x:310,y:232,w:420,h:48,fs:24,b:1,color:d,bg:'#ffffff',r:24,al:'c',va:1,lh:1.2})}
  [['prem'],['career'],['edu']].forEach(([k],j)=>{const y=v?480+j*235:340+j*270,h=v?225:250;
-  rect({key:k+'_c',x:40,y,w:1000,h,r:v?30:36,bg:v?mix(p,K,.78):'#ffffff',bw:2,bc:v?mix(T.g,K,.45):mix(p,'#ffffff',.7),sd:v?0:1});
+  if(!v)rect({key:k+'_s',x:40,y:y+7,w:1000,h,r:36,bg:mix(p,'#ffffff',.72)});
+  rect({key:k+'_c',x:40,y,w:1000,h,r:v?30:36,bg:v?mix(p,K,.78):'#ffffff',bw:2,bc:v?mix(T.g,K,.45):mix(p,'#ffffff',.7)});
   txt({key:k+'_n',txt:NB[j],x:62,y:y+16,w:64,h:64,r:'50%',bg:v?T.g:p,fs:34,b:1,color:v?K:'#ffffff',al:'c',va:1,lh:1});
   txt({key:k+'_h',txt:H3[j],x:146,y:y+18,w:800,h:48,fs:30,b:1,color:v?T.g:d,lh:1.3});
-  txt({key:k,u:1,x:146,y:y+72,w:870,h:h-84,fs:22,al:'j',lh:1.55,fit:1,color:v?'#eef0ff':'#2b2f38'})});
+  txt({key:k,u:1,x:146,y:y+72,w:870,h:h-84,fs:28,al:'j',lh:1.55,fit:1,color:v?'#eef0ff':'#2b2f38'})});
  FT(rect,txt,p,d);return X}
 
 /* ---------- INSTAGRAM CAROUSEL (8 generic slides) ---------- */

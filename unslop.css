@@ -1,0 +1,39 @@
+/* Editor chrome: warm graphite ramp, one saffron-red accent, hairline borders, no hue gradients.
+   Rashifal page designs (the canvas) stay the only rich colour. */
+:root{--bg:#f3f1ee;--sf:#fbfaf8;--tx:#1f1c19;--mu:#6b655f;--bd:rgba(31,28,25,.12);--ac:#b42f1c;--hd:#211e1b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161412;--sf:#1f1c19;--tx:#f1ede8;--mu:#a79f96;--bd:rgba(241,237,232,.12);--ac:#e5735b}}
+:root[data-theme="dark"]{--bg:#161412;--sf:#1f1c19;--tx:#f1ede8;--mu:#a79f96;--bd:rgba(241,237,232,.12);--ac:#e5735b}
+html body header{background:var(--hd)!important;box-shadow:none!important;border-bottom:1px solid rgba(255,255,255,.08)}
+.logo{background:var(--ac);color:#fff;border-radius:8px}
+header small{background:rgba(255,255,255,.1);color:rgba(255,255,255,.8)}
+header button{background:rgba(255,255,255,.1);font-weight:500;border-radius:8px}
+header button:hover{background:rgba(255,255,255,.2)}
+header button.pr{background:var(--ac);color:#fff}
+header button.pr:hover{background:#c8402d}
+header select{background:rgba(255,255,255,.1)!important;color:#fff!important}
+header select option{color:#1f1c19}
+button{border-radius:8px;transition:color .15s,background-color .15s,border-color .15s}
+.tools button{border-radius:10px}
+.tools button:hover{background:var(--ac);color:#fff}
+.area{background:radial-gradient(rgba(31,28,25,.16) 1px,transparent 1.2px) 0 0/20px 20px,var(--bg)}
+:root[data-theme="dark"] .area{background:radial-gradient(rgba(241,237,232,.12) 1px,transparent 1.2px) 0 0/20px 20px,var(--bg)}
+#cv{box-shadow:0 8px 32px rgba(0,0,0,.2)}
+#sel{border-color:var(--ac)}#sel i{border-color:var(--ac)}
+.pri{background:var(--ac)!important;color:#fff!important;font-weight:500}
+aside h5,#pnl h6{font-size:12px;letter-spacing:0;text-transform:none;font-weight:600;color:var(--mu)}
+aside input:focus,aside select:focus,aside textarea:focus{outline-color:var(--ac)}
+.tools button.on{background:var(--ac)!important;color:#fff!important}
+.chips button.tb.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 30%,transparent)}
+html body header button.pr,html body header #b3,html body header #bExp{background:var(--ac)!important;color:#fff!important}
+html body header #bCover{background:rgba(255,255,255,.1)!important;color:#fff!important;border:1px solid rgba(255,255,255,.28)!important}
+/* touch targets: 44px minimum on phones/tablets */
+@media (pointer:coarse),(max-width:760px){
+ html body header button,html body header select,html body .chips button,html body .zb button,html body aside button,html body aside select,html body aside input[type=text],html body aside input[type=number],html body .bar button,html body .tools button{min-height:44px}
+ html body header button{min-width:44px}
+ html body #zoom button,html body .zb button,html body .zb{min-width:44px}
+}
+html body aside [role=tab],html body aside .tabs button{min-height:36px}
+
+html:root[data-theme="dark"],html:root:not([data-theme="light"]){--ac2:#c4513b}
+@media (prefers-color-scheme:light){html:root:not([data-theme="dark"]){--ac2:#8f2314}}
+html body .pt button.on,html body #ctx button.on,html body .chp button.on,html body .tools button.on{background:var(--ac)!important;color:#fff!important;box-shadow:none!important}

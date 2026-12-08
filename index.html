@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rashifal Studio</title>
-<meta name="theme-color" content="#1b0f4d">
+<meta name="theme-color" content="#211e1b">
 <link rel="preload" href="fonts/noto-serif-bengali-bengali-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;800&family=Hind+Siliguri:wght@400;700&family=Baloo+Da+2:wght@400;800&family=Anek+Bangla:wght@400;800&family=Poppins:wght@400;800&family=Montserrat:wght@400;800&family=Playfair+Display:wght@400;800&family=Cinzel:wght@400;800&family=Bebas+Neue&family=Pacifico&family=Dancing+Script:wght@400;700&family=Lobster&display=swap" rel="stylesheet">
@@ -29,7 +29,7 @@ button:disabled{opacity:.5}
 .tools{background:var(--sf);border-right:1px solid var(--bd);display:flex;flex-direction:column;gap:8px;padding:10px 8px}
 .tools button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;padding:10px 2px;border:0;border-radius:12px;background:var(--bg)}
 .tools button:hover{background:var(--ac);color:#fff}.tools i{font-style:normal;font-size:20px}
-.area{overflow:auto;display:flex;padding:14px;background:radial-gradient(rgba(124,58,237,.18) 1px,transparent 1.2px) 0 0/18px 18px,var(--bg);touch-action:pan-x pan-y}
+.area{overflow:auto;display:flex;padding:14px;background:radial-gradient(rgba(180,47,28,.18) 1px,transparent 1.2px) 0 0/18px 18px,var(--bg);touch-action:pan-x pan-y}
 #wrap{position:relative;flex:0 0 auto;margin:auto}
 #stage{position:absolute;left:0;top:0;width:1080px;height:var(--ph,1350px);transform-origin:0 0}
 #cv{position:absolute;inset:0;overflow:hidden;background:#fff;box-shadow:0 10px 50px rgba(40,20,80,.35)}
@@ -71,6 +71,7 @@ aside .ck{display:flex;gap:7px;align-items:center;color:var(--tx);font-size:13px
 .th .lb{position:absolute;left:8px;bottom:6px;background:rgba(0,0,0,.65);color:#fff;padding:2px 9px;border-radius:99px;font-size:12px}
 @media(max-width:900px){body{height:auto;min-height:100dvh}.main{grid-template-columns:1fr}.tools{flex-direction:row;border-right:0;border-bottom:1px solid var(--bd)}.tools button{flex:1}.area{height:64vh}aside{border-left:0}}
 </style>
+<link rel="stylesheet" href="unslop.css">
 </head>
 <body>
 <header><div class="logo">♉&#xFE0E;</div><b>ৰাশিফল Studio<small id="prog"></small></b><div class="sp"></div>
@@ -109,23 +110,21 @@ function tpl(i,ti=i){const r=R[i],T=TH[ti],p=T.p,d=T.d,X=[];
  X.push(weekEl(d));
  txt({key:'title',txt:'ৰাশিফল',x:290,y:44,w:500,h:200,fs:150,b:1,color:p,al:'c',lh:1.3,ol:1});
  X.push(E({t:'art',key:'art',u:1,x:790,y:22,w:250,h:250,c1:T.a,c2:T.i2,gc:T.g,gl:r[2],ic:1}));
- rect({key:'pill',x:40,y:302,w:640,h:88,r:44,bg:d,bg2:p,sd:1});
+ rect({key:'pill',x:40,y:302,w:640,h:88,r:44,bg:d,bg2:p});
  rect({key:'pdot',x:40,y:302,w:88,h:88,r:'50%',bg:mix(p,'#ffffff',.4),bg2:d});
  txt({key:'pt',u:1,txt:`${r[0]} ৰাশি (${r[1]})`,x:142,y:302,w:530,h:88,fs:44,b:1,color:'#ffffff',va:1,lh:1.2});
  rect({key:'tagbg',x:710,y:316,w:330,h:60,r:30,bg:mix(p,'#ffffff',.86),bw:3,bc:p});
- txt({key:'tag',u:1,txt:T.e,x:710,y:316,w:330,h:60,fs:28,b:1,color:d,al:'c',va:1,lh:1.2});
+ txt({key:'tag',u:1,txt:String(T.e).replace(/^[^\p{L}]+/u,''),x:710,y:316,w:330,h:60,fs:28,b:1,color:d,al:'c',va:1,lh:1.2});
  rect({key:'box',x:40,y:410,w:1000,h:780,r:36,bg:ti===1?'#d5dce8':mix(p,'#ffffff',.84),bw:2,bc:mix(p,'#ffffff',.62)});
  txt({key:'wm',u:1,txt:r[2]+'\uFE0E',x:290,y:500,w:700,h:620,fs:520,al:'c',va:1,lh:1,color:p,op:.07});
- [['prem','প্ৰেম ❤️','❤️','#e0272f'],['career','কৰ্মজীৱন 💼','💼','#1e4fa0'],['edu','শিক্ষা 🪷','🪷','#e8761a']].forEach(([k,h,ic,c],j)=>{const y=438+j*250;
-  txt({key:k+'_i',txt:ic,x:70,y:y+4,w:84,h:84,r:'50%',bg:c,bw:4,bc:'#ffffff',fs:42,al:'c',va:1,lh:1,sd:1});
+ [['prem','প্ৰেম','❤️','#e0272f'],['career','কৰ্মজীৱন','💼','#1e4fa0'],['edu','শিক্ষা','🪷','#e8761a']].forEach(([k,h,ic,c],j)=>{const y=438+j*250;
+  txt({key:k+'_i',txt:ic,x:70,y:y+4,w:84,h:84,r:'50%',bg:c,bw:4,bc:'#ffffff',fs:42,al:'c',va:1,lh:1});
   txt({key:k+'_h',txt:h,x:194,y,w:800,h:36,fs:26,b:1,lh:1.3,color:d});
   txt({key:k,u:1,x:194,y:y+40,w:800,h:190,fs:22,al:'j',lh:1.6,fit:1,color:'#2b2f38'})});
  rect({key:'fl',x:40,y:1212,w:493,h:124,r:22,bg:p,bg2:d});
  rect({key:'fr',x:547,y:1212,w:493,h:124,r:22,bg:'#1d2b57',bw:2,bc:'#2d3d75'});
- txt({key:'fli',txt:'💬',x:56,y:1236,w:76,h:76,fs:56,al:'c',va:1,lh:1});
- txt({key:'flt',txt:'আপোনাৰ গার্চেলৰ বিলিং পাবলৈ\nহোৱাটছএপত মেছেজ কৰক {{phone}}',x:140,y:1212,w:385,h:124,fs:23,b:1,color:'#ffffff',va:1,lh:1.45,fit:1});
- txt({key:'fri',txt:'🔔',x:563,y:1236,w:76,h:76,fs:56,al:'c',va:1,lh:1});
- txt({key:'frt',txt:'নতুন পোষ্টবোৰ মিছ নকৰিবলৈ পেজখন\nফলো কৰক আৰু শ্বেয়াৰ কৰক',x:647,y:1212,w:385,h:124,fs:23,b:1,color:'#ffffff',va:1,lh:1.45,fit:1});
+ txt({key:'flt',txt:'আপোনাৰ গার্চেলৰ বিলিং পাবলৈ\nহোৱাটছএপত মেছেজ কৰক {{phone}}',x:76,y:1212,w:430,h:124,fs:23,b:1,color:'#ffffff',va:1,lh:1.45,fit:1});
+ txt({key:'frt',txt:'নতুন পোষ্টবোৰ মিছ নকৰিবলৈ পেজখন\nফলো কৰক আৰু শ্বেয়াৰ কৰক',x:583,y:1212,w:430,h:124,fs:23,b:1,color:'#ffffff',va:1,lh:1.45,fit:1});
  return X}
 function rebuild(pi,ti){const pg=P[pi],old=pg.els,n=tpl(pi,ti),keys=new Set(n.map(x=>x.key));
  n.forEach(x=>{const o=old.find(q=>q.key===x.key);if(o&&x.u&&x.key!=='art'&&x.key!=='wm'&&x.key!=='tag')x.txt=o.txt});
@@ -280,14 +279,28 @@ $('bOv').onclick=()=>{const m=modal('<h3 style="margin:0 0 12px">All 12 pages �
  P.forEach((pg,i)=>{const d=document.createElement('div');d.className='th';d.innerHTML='<div class="c2"></div><span class="lb"></span>';const c=d.firstChild;c.style.background=pg.bg;g.appendChild(d);d.querySelector('.lb').textContent=`${i+1}. ${R[i][0]}`;
   pg.els.forEach(el=>{const n=document.createElement('div');n.className='el';c.appendChild(n);paintEl(n,el)});c.style.transform=`scale(${d.clientWidth/1080})`;
   d.onclick=()=>{cur=i;sel=null;m.remove();render();persist()}})};
-function parseBulk(t){const out={},L={prem:/^(প্ৰেম|প্রেম|love)$/i,career:/^(কৰ্মজীৱন|কর্মজীবন|career)$/i,edu:/^(শিক্ষা|education)$/i};
- t.split(/^\s*#\s*/m).slice(1).forEach(b=>{const ls=b.split('\n'),h=ls.shift().trim().toLowerCase(),i=R.findIndex((r,j)=>h.includes(r[0])||h.includes(r[1].toLowerCase())||h===String(j+1));if(i<0)return;
-  const o={};let k=null;ls.forEach(l=>{const m=l.match(/^\s*([^:：\-–]{2,12}?)\s*[:：]\s*(.*)$/),key=m&&Object.keys(L).find(q=>L[q].test(m[1].trim()));if(key){k=key;o[k]=m[2]}else if(k)o[k]+='\n'+l});
-  Object.keys(o).forEach(k=>o[k]=o[k].trim());out[i]=o});return out}
-$('bBulk').onclick=()=>{const m=modal(`<h3 style="margin:0 0 6px">Bulk import predictions</h3><p style="color:var(--mu);font-size:12px;margin:0 0 8px">Paste all 12 rashis in one go. Start each with <code># মেষ</code> (or <code># Aries</code>), then <code>প্ৰেম:</code> <code>কৰ্মজীৱন:</code> <code>শিক্ষা:</code> — text can run over several lines. Only the rashis you include are changed.</p><textarea id="bt" placeholder="# মেষ&#10;প্ৰেম: …&#10;কৰ্মজীৱন: …&#10;শিক্ষা: …"></textarea><div class="bar"><button id="bTp">Fill with template / current text</button><button id="bGo" class="pri">Import into pages</button></div>`);
- const g=(i,k)=>(P[i].els.find(e=>e.key===k)||{}).txt||'';
- m.querySelector('#bTp').onclick=()=>{m.querySelector('#bt').value=R.map((r,i)=>`# ${r[0]}\nপ্ৰেম: ${g(i,'prem')}\nকৰ্মজীৱন: ${g(i,'career')}\nশিক্ষা: ${g(i,'edu')}`).join('\n\n')};
- m.querySelector('#bGo').onclick=()=>{const o=parseBulk(m.querySelector('#bt').value),ks=Object.keys(o);let c=0;ks.forEach(i=>Object.keys(o[i]).forEach(k=>{const e=P[i].els.find(x=>x.key===k);if(e){e.txt=o[i][k];c++}}));m.remove();sel=null;render();commit();$('st').textContent=ks.length?`Imported ${c} sections into ${ks.length} rashis.`:'No rashi headings found — start each block with # মেষ, # বৃষ …'}};
+const BL={prem:/^(প্ৰেম|প্রেম|love|প্ৰভাৱ|প্রভাব|প্রভাৱ|প্ৰভাব|সাধাৰণ ফল|সাধারণ ফল|সাধাৰণ|general|effect|1)$/i,career:/^(কৰ্মজীৱন|কর্মজীবন|career|সুযোগ|opportunity|opportunities|2)$/i,edu:/^(শিক্ষা|education|সাৱধানতা|সাবধানতা|caution|উপায়|উপায|remedy|3)$/i};
+const BLAB=()=>{const s=window.getSet?getSet():'weekly';return s==='transit'?['প্ৰভাৱ','সুযোগ','সাৱধানতা']:s==='nakshatra'?['সাধাৰণ ফল','সুযোগ','উপায়']:['প্ৰেম','কৰ্মজীৱন','শিক্ষা']};
+const BOFF=()=>R[0]&&R[0][3]==='cover'?1:0;
+const DG={'০':0,'১':1,'২':2,'৩':3,'৪':4,'৫':5,'৬':6,'৭':7,'৮':8,'৯':9};
+const ASCII=x=>String(x).replace(/[০-৯]/g,c=>DG[c]);
+function parseBulk(t){const out={},off=BOFF(),head={};t=String(t).replace(/\r/g,'');
+ const parts=t.split(/^\s*#\s*/m);
+ parts[0].split('\n').forEach(l=>{const m=l.match(/^\s*(টেগ|ট্যাগ|গ্ৰহ|গ্রহ|tag|graha)\s*[:：]\s*(.+)$/i);if(m)head.tag=m[2].trim()});
+ if(head.tag)out.__tag=head.tag;
+ parts.slice(1).forEach(b=>{const ls=b.split('\n'),h=ls.shift().trim().toLowerCase(),n=parseInt(ASCII(h.replace(/[^\d০-৯]/g,'')||'0'),10);
+  let j=R.findIndex((r,q)=>q>=off&&(h.includes(r[0])||h.includes(String(r[1]).toLowerCase())));
+  if(j<0&&/^[\d০-৯]{1,2}$/.test(h.trim())&&n>=1&&n<=R.length-off)j=off+n-1;
+  if(j<0)return;
+  const o={};let k=null;ls.forEach(l=>{const m=l.match(/^\s*(?:[\d০-৯]+[\.\)]\s*)?([^:：]{1,16}?)\s*[:：]\s*(.*)$/),key=m&&Object.keys(BL).find(q=>BL[q].test(m[1].trim().replace(/\s+/g,' ')));if(key){k=key;o[k]=m[2]}else if(k)o[k]+='\n'+l});
+  Object.keys(o).forEach(k=>o[k]=o[k].trim());out[j]=o});return out}
+$('bBulk').onclick=()=>{const L=BLAB(),m=modal(`<h3 style="margin:0 0 6px">Bulk import predictions</h3><p style="color:var(--mu);font-size:12px;margin:0 0 8px">Paste all 12 rashis in one go. Start each with <code># মেষ</code> (or <code># Aries</code>), then <code>${L[0]}:</code> <code>${L[1]}:</code> <code>${L[2]}:</code> — text can run over several lines. Only the rashis you include are changed. Optional first line: <code>গ্ৰহ: কেতু গ্ৰহৰ গোচৰ</code> sets the graha tag on every rashi page.</p><textarea id="bt" placeholder="# মেষ&#10;${L[0]}: …&#10;${L[1]}: …&#10;${L[2]}: …"></textarea><div class="bar"><button id="bTp">Fill with template / current text</button><button id="bGo" class="pri">Import into pages</button></div>`);
+ const g=(i,k)=>(P[i].els.find(e=>e.key===k)||{}).txt||'',off=BOFF();
+ m.querySelector('#bTp').onclick=()=>{const tg=P.map(p=>p.els.find(e=>e.key==='tag')).find(Boolean);m.querySelector('#bt').value=(tg?`গ্ৰহ: ${tg.txt}\n\n`:'')+R.map((r,i)=>i<off?null:`# ${r[0]}\n${L[0]}: ${g(i,'prem')}\n${L[1]}: ${g(i,'career')}\n${L[2]}: ${g(i,'edu')}`).filter(Boolean).join('\n\n')};
+ m.querySelector('#bGo').onclick=()=>{const o=parseBulk(m.querySelector('#bt').value),tag=o.__tag;delete o.__tag;const ks=Object.keys(o);let c=0;
+  ks.forEach(i=>Object.keys(o[i]).forEach(k=>{const e=P[i].els.find(x=>x.key===k);if(e){e.txt=o[i][k];c++}}));
+  if(tag)P.forEach(p=>p.els.forEach(e=>{if(e.key==='tag')e.txt=tag}));
+  m.remove();sel=null;render();commit();$('st').textContent=ks.length?`Imported ${c} sections into ${ks.length} rashis${tag?' + graha tag on all pages':''}.`:'No rashi headings found — start each block with # মেষ, # বৃষ …'}};
 $('bPrj').onclick=()=>{const m=modal('<h3 style="margin:0 0 6px">Project</h3><p style="color:var(--mu);font-size:12px;margin:0 0 8px">Your work lives in this browser only. Export a backup file to keep it safe or move it to another device.</p><div class="bar"><button id="pE" class="pri">⬇ Export project (.json)</button><button id="pI">⬆ Import project</button></div><div class="bar"><button id="pR">Rebuild all 12 designs (keeps text)</button><button id="pX" style="color:#c0392b">Erase everything</button></div><input type="file" id="pF" accept=".json" hidden>');
  m.querySelector('#pE').onclick=()=>dl(new Blob([JSON.stringify({v:2,SET:window.getSet?getSet():'weekly',RL:R,P,IMG,V,EX})],{type:'application/json'}),'rashifal-project.json');
  m.querySelector('#pI').onclick=()=>m.querySelector('#pF').click();
@@ -312,5 +325,8 @@ render();fitV();commit();document.fonts.ready.then(()=>render());
 <script src="cover-addon.js"></script>
 <script src="polish-addon.js"></script>
 <script src="uniform-addon.js"></script>
+<script src="pack-addon.js"></script>
+<script src="sync-addon.js"></script>
+<script src="unslop-addon.js"></script>
 </body>
 </html>

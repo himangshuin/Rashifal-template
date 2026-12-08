@@ -14,7 +14,7 @@ header{padding:8px 14px;gap:6px}header button,header select{border-radius:9px;pa
 .xm button{background:none!important;color:var(--tx)!important;text-align:left;border:0!important;padding:9px 12px!important;font-weight:500!important}.xm button:hover{background:var(--bg)!important}
 .chips{align-items:center;padding:8px 14px;gap:10px;background:var(--sf)}
 .chips button.tb{flex:0 0 auto;position:relative;display:block;width:76px;height:min(calc(76px*var(--phn,1350)/1080),150px);padding:0;border-radius:10px;overflow:hidden;border:2px solid var(--bd);background:#fff!important}
-.chips button.tb.on{border-color:var(--ac);box-shadow:0 0 0 3px rgba(124,58,237,.28)}
+.chips button.tb.on{border-color:var(--ac);box-shadow:0 0 0 3px rgba(180,47,28,.28)}
 .chips .tb .c3{position:absolute;left:0;top:0;width:1080px;height:var(--ph,1350px);transform:scale(.0704);transform-origin:0 0;pointer-events:none}
 .chips .tb .nn{position:absolute;left:4px;bottom:3px;background:rgba(0,0,0,.65);color:#fff;font-size:10px;padding:0 6px;border-radius:99px}
 .chips button.tb.d::after{content:"✓";position:absolute;right:4px;top:3px;font-size:10px;color:#fff;background:#22a06b;border-radius:50%;width:16px;height:16px;display:grid;place-items:center}

@@ -55,3 +55,21 @@ Cover Studio → **Graphics: Rich / Clean** switches them on or off.
 
 ### v2.3 — Uniform size fix
 One rashi with a very long text used to shrink the same section on **every** page to the minimum size. Now pages whose text is much longer than the rest keep their own smaller size, and all other pages share one normal size. A message names the long pages after a bulk paste. A box whose size you set by hand keeps it.
+
+## v2.4 — Graha Gochar fixes
+- Transit/Nakshatra export: the thick grey box around the cards was the card drop-shadow; cards now use a flat offset underlay (exports identically everywhere). Body text starts larger (28 px, still shrink-to-fit). Existing saved projects: Project → "Rebuild all designs (keeps text)".
+- Bulk import is now set-aware: skips the cover, accepts `প্ৰভাৱ / সুযোগ / সাৱধানতা` (transit), `সাধাৰণ ফল / সুযোগ / উপায়` (nakshatra) and `প্ৰেম / কৰ্মজীৱন / শিক্ষা`; rashi by name, English name or number 1–12. First line `গ্ৰহ: কেতু গ্ৰহৰ গোচৰ` sets the tag on every page.
+- New `sync-addon.js`: editing the graha tag on any page updates all rashi pages (Auto-sync on/off button), and "⟳ Apply to all" copies a selected shared text (tag, cover subtitle, week…) to every slide.
+
+## v2.5 — Unslop pass
+Editor chrome now uses a warm graphite ramp with one saffron-red accent (`unslop.css`), solid header, sentence-case section labels, plain header button labels (`unslop-addon.js`). Weekly page template: emoji removed from card headings, footer and tag; hard shadows removed. Rebuild saved projects to pick up the page changes.
+
+## v2.6 — Full UX pass
+Phone touch targets 44px, aria-labels on dynamic panel controls, remaining purple/gold chrome replaced with the graphite + saffron-red tokens (polish-addon.js, unslop.css). Audit: no horizontal overflow at 390px, no JS errors.
+
+## v2.7 — Premium Visual Asset Pack
+`assets/pack/` holds artwork cut from your pack: 9 portrait backgrounds (from board 3, upscaled to 1080x1350), 12 zodiac badges, 9 graha, and 15 ornaments/symbols with transparent backgrounds (frames, dividers, om, lotus, diya, kalash…).
+- New left-rail panel **Pack**: click a background to apply it to this page (or all slides), click anything else to add it as a movable image; "Use pack zodiac badges on all 12 rashi pages" swaps the rashi art on weekly/monthly/transit/nakshatra pages.
+- Cover Studio: new style **Premium Artwork** with a 9-artwork picker; the title, subtitle, date and handle stay editable text.
+- Images load from the `assets/pack/` folder, so open the app from GitHub Pages or a local server (not by double-clicking index.html) for export to work.
+- The pack's own embedded text was not used; all text is real, editable Assamese text.

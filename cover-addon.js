@@ -230,13 +230,31 @@ function ivory(c){const p=PAL[c.pal],X=[],ink=p.a,gold=p.g2;
  if(c.gfx!=='clean'){[[40,40],[976,40],[40,1250],[976,1250]].forEach(([x,y],k)=>X.push(Im(corner(64,p.g2,k),{key:'cn'+k,x,y,w:64,h:64})));X.push(Im(gamosa(1080,26,p),{key:'gm1',x:0,y:1324,w:1080,h:26}),Im(gamosa(1080,26,p),{key:'gm2',x:0,y:0,w:1080,h:26}))}
  return{X,bg:'#fbf6ea'}}
 
+/* ---------- Premium artwork covers (Visual Asset Pack backgrounds) ---------- */
+const PK=[['cosmos-wheel','Cosmic wheel','d',700,1270,70,1010],['parchment-temple','Parchment temple','l',300,1010,90,990],['planets','Planets & orrery','d',440,1030,70,740],['sunrise-gamosa','Sunrise & gamosa','w',100,720,80,1000],['love','Love & romance','d',320,910,80,1000],['career','Career & growth','d',230,820,80,1000],['meditation','Meditation','d',430,1010,80,1000],['parchment-bells','Parchment & bells','l',290,1020,80,800],['red-gamosa','Red gamosa','d',320,980,80,780]];
+const PKT={d:{k:'#f3e3b0',t:'#f6c85f',s:'#ece8fa',pill:'#f6c85f',pi:'#2a1a00',tsh:'0 4px 18px rgba(0,0,0,.55)'},l:{k:'#8a2a14',t:'#1c2358',s:'#3b3550',pill:'#1c2358',pi:'#f6e3a8',tsh:'none'},w:{k:'#5a1d00',t:'#3a0f00',s:'#4a1d00',pill:'#3a0f00',pi:'#ffe3a1',tsh:'0 2px 10px rgba(255,220,150,.45)'}};
+function pack(c){const i=Math.max(0,Math.min(PK.length-1,c.pbg|0)),[nm,,tn,y0,y1,x0,x1]=PK[i],k=PKT[tn],X=[],w=x1-x0;
+ IMG['pk:bg-'+nm]='assets/pack/bg-'+nm+'.jpg';
+ X.push(Rc({key:'bg',w:1080,h:1350,bg:tn==='l'?'#f3e6c4':'#0b1030'}));
+ X.push(E({t:'img',key:'pkbg',src:'pk:bg-'+nm,x:0,y:0,w:1080,h:1350,fx:{of:'cover'}}));
+ const al=x0>200?'l':(w<760?'l':'c');
+ X.push(T({key:'kick',txt:W(c,'kicker').replace('আপোনাৰ ',''),x:x0,y:y0,w:w,h:56,fs:36,b:1,color:k.k,al,tsh:k.tsh}));
+ const ls=W(c,'lines').split('\n').filter(Boolean),n=Math.min(3,ls.length),fs=Math.min(n===3?150:190,Math.floor((y1-y0-64-10-140-70)/n/1.3)),lh=Math.round(fs*1.3);
+ ls.slice(0,n).forEach((l,j)=>X.push(T({key:'t'+j,txt:l,x:x0-10,y:y0+64+j*lh,w:w+20,h:lh+10,fs,b:1,fw:900,fitw:1,color:k.t,al,lh:1.3,tsh:k.tsh})));
+ let y=y0+64+n*lh+10;
+ X.push(T({key:'sub',txt:W(c,'sub'),x:x0,y,w:w,h:110,fs:34,color:k.s,al,lh:1.4,tsh:k.tsh}));y+=130;
+ X.push(T({key:'week',txt:dateTxt(c),x:al==='c'?(1080-520)/2:x0,y,w:520,h:64,r:32,bg:k.pill,fs:30,b:1,color:k.pi,al:'c'}));
+ X.push(T({key:'hd',txt:'{{handle}}',x:x0,y:1272,w:w,h:36,fs:22,b:1,color:k.k,al,tsh:k.tsh}));
+ return{X,bg:tn==='l'?'#f3e6c4':'#0b1030'}}
+
 const STYLES={
  cosmic:{n:'Cosmic Gold',d:'Dark galaxy · zodiac wheel · gold plaque',f:cosmic},
  parch:{n:'Parchment Cosmos',d:'Parchment header · starfield · planets',f:c=>parchCosmos(c,0)},
  ivorysky:{n:'Parchment Light',d:'Warm ivory · ink wheel · soft & airy',f:c=>parchCosmos(c,1)},
  royal:{n:'Royal Mandala',d:'Centred · mandala · double gold frame',f:royal},
  sunrise:{n:'Sunrise',d:'Bright sun rays · colourful topic cards',f:sunrise},
- ivory:{n:'Minimal Editorial',d:'Clean ivory · big serif · numbered list',f:ivory}};
+ ivory:{n:'Minimal Editorial',d:'Clean ivory · big serif · numbered list',f:ivory},
+ pack:{n:'Premium Artwork',d:'Painted backgrounds from the asset pack · pick one below',f:pack}};
 
 /* ---------- build ---------- */
 function build(c){c=Object.assign({style:'cosmic',period:'weekly',pal:'midnight',month:new Date().getMonth(),hero:-1,ov:{}},c);
@@ -300,6 +318,7 @@ function studio(){
   <label for="clb">Date text on cover <small style="font-weight:400">(also used as {{week}})</small></label><input type="text" id="clb">
   <label>Colour</label><div class="pal">${Object.entries(PAL).map(([k,v])=>`<button data-pl="${k}" title="${v.n}" aria-label="${v.n}" style="background:linear-gradient(135deg,${v.b},${v.a} 55%,${v.g})"></button>`).join('')}</div>
   <label for="cgf">Graphics</label><select id="cgf"><option value="rich">Rich — temples, lotus, stars, borders</option><option value="clean">Clean — fewer decorations</option></select>
+  <label for="cpb">Artwork (Premium Artwork style)</label><select id="cpb">${PK.map((p,i)=>`<option value="${i}">${p[1]}</option>`).join('')}</select>
   <label for="chs">Centre figure <small style="font-weight:400">(when no photo)</small></label><select id="chs"><option value="-1">Golden sun</option>${SIGN.map((s,i)=>`<option value="${i}">${Z[i]}&#xFE0E; ${s}</option>`).join('')}</select>
   <label>Your photo</label><div class="ph2"><button id="cph">⬆ Upload</button><button id="cpx">Remove</button><small id="cpn">PNG with transparent background looks best (use <b>Remove BG</b> in the editor). Other photos get a gold arch frame.</small></div>
   <label for="ckk">Headline lines</label><textarea id="ckk" aria-label="Headline lines"></textarea>
@@ -311,7 +330,7 @@ function studio(){
  const q=s=>bx.querySelector(s);
  const fields=()=>{const w=words(CFG);q('#ckk').value=W(CFG,'lines');q('#cka').value=W(CFG,'kicker');q('#ckb').value=W(CFG,'ribbon');q('#ckc').value=W(CFG,'plaque');q('#clb').value=CFG.lbl!=null?CFG.lbl:labelFor(CFG)};
  const sync=()=>{bx.querySelectorAll('[data-pd]').forEach(b=>b.classList.toggle('on',b.dataset.pd===CFG.period));bx.querySelectorAll('[data-pl]').forEach(b=>b.classList.toggle('on',b.dataset.pl===CFG.pal));
-  q('#dwk').style.display=CFG.period==='weekly'?'':'none';q('#dmo').style.display=CFG.period==='monthly'?'':'none';q('#cws').value=CFG.ws;q('#cwe').value=CFG.we;q('#cmo').value=CFG.month;q('#cyr').value=CFG.year;q('#chs').value=CFG.hero;q('#cgf').value=CFG.gfx||'rich';q('#chd').value=V.handle||'';
+  q('#dwk').style.display=CFG.period==='weekly'?'':'none';q('#dmo').style.display=CFG.period==='monthly'?'':'none';q('#cws').value=CFG.ws;q('#cwe').value=CFG.we;q('#cmo').value=CFG.month;q('#cyr').value=CFG.year;q('#chs').value=CFG.hero;q('#cgf').value=CFG.gfx||'rich';q('#cpb').value=CFG.pbg|0;q('#chd').value=V.handle||'';
   q('#cpx').style.display=CFG.photo?'':'none'};
  let tm2;const upd=()=>{clearTimeout(tm2);tm2=setTimeout(draw,60)};
  function lab(){V.week=q('#clb').value||labelFor(CFG)}
@@ -336,6 +355,7 @@ function studio(){
   else if(i==='clb'){CFG.lbl=t.value}
   else if(i==='chs')CFG.hero=+t.value;
   else if(i==='cgf')CFG.gfx=t.value;
+  else if(i==='cpb'){CFG.pbg=+t.value;CFG.style='pack';if(typeof sync==='function')sync()}
   else if(i==='chd'){V.handle=t.value;persist()}
   else if(i==='ckk')CFG.ov.lines=t.value;else if(i==='cka')CFG.ov.kicker=t.value;else if(i==='ckb')CFG.ov.ribbon=t.value;else if(i==='ckc')CFG.ov.plaque=t.value;
   else return;upd()});
