@@ -73,3 +73,9 @@ Phone touch targets 44px, aria-labels on dynamic panel controls, remaining purpl
 - Cover Studio: new style **Premium Artwork** with a 9-artwork picker; the title, subtitle, date and handle stay editable text.
 - Images load from the `assets/pack/` folder, so open the app from GitHub Pages or a local server (not by double-clicking index.html) for export to work.
 - The pack's own embedded text was not used; all text is real, editable Assamese text.
+
+## v2.8 — Expanded Visual Asset Pack
+Added to `assets/pack/`: 12 more backgrounds (4 covers + 8 panels, now 21 in total), an alternate set of 11 zodiac badges (the pack's Aquarius slot is a scorpion, so it was left out), and 34 transparent cut-outs (`x-*.png`): zodiac wheel, sun, planets, ribbons, nameplates, dividers, corners, mandala, lotus, diya, temple, crystal ball and more. All appear in the **Pack** panel; every new background is also available in Cover Studio → Premium Artwork. The new backgrounds are upscaled from small originals (about 280 px wide), so they are soft; best for backgrounds under text.
+
+## v2.9 — Faster export
+Export no longer clones the whole editor page for every slide (the Pack and Templates panels made that very slow). A 12-page export dropped from about 12 s to about 2.6 s in testing; the output is pixel-identical.

@@ -265,8 +265,8 @@ async function snap(pi=cur){sel=null;updSel();const pg=P[pi],fs=[...new Set(pg.e
  const w=document.createElement('div');w.style.cssText='position:fixed;left:-20000px;top:0;width:1080px;height:'+EX.h+'px';
  const c=document.createElement('div');c.style.cssText='position:relative;width:1080px;height:'+EX.h+'px;overflow:hidden;background:'+(pg.bg||'#fff');w.appendChild(c);document.body.appendChild(w);
  pg.els.forEach(el=>{const n=document.createElement('div');n.className='el';c.appendChild(n);paintEl(n,el)});
- await sleep(150);
- try{return await html2canvas(c,{scale:EX.scale||1,width:1080,height:EX.h,backgroundColor:pg.bg||'#ffffff',useCORS:true,onclone:(d,n)=>{n.parentNode.style.left='0'}})}finally{w.remove()}}
+ await sleep(60);
+ try{return await html2canvas(c,{scale:EX.scale||1,width:1080,height:EX.h,backgroundColor:pg.bg||'#ffffff',useCORS:true,ignoreElements:n=>n.nodeType===1&&!(n===c||c.contains(n)||n.contains(c)||/^(HEAD|STYLE|LINK|META|TITLE)$/.test(n.tagName)),onclone:(d,n)=>{n.parentNode.style.left='0'}})}finally{w.remove()}}
 const nm=i=>`${String(i+1).padStart(2,'0')}-${R[i][3]}.${EX.fmt==='jpeg'?'jpg':'png'}`,toB=cv=>new Promise(r=>cv.toBlob(r,EX.fmt==='jpeg'?'image/jpeg':'image/png',.92));
 const dl=(b,fn)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
 const busy=v=>['b1','b2','b3'].forEach(i=>$(i).disabled=v);
